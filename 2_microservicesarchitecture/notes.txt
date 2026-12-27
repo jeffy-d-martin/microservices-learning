@@ -1,0 +1,29 @@
+api gateway :-
+   it was single entry point which allow which point to the correct  microservice you need to use in
+   microservice
+
+   resp :-
+       routing
+       authentication
+       rate limiting
+
+What is Rate Limiting?
+Rate Limiting is a technique used to control how many requests a client can send
+to an application within a specified period of time.
+
+
+Management and Orchestration in Microservices Architecture
+This is another important concept in Microservices, especially when you start deploying your Spring Boot microservices using Docker and Kubernetes.
+
+First, understand these two terms:
+- Management: Monitoring, controlling, configuring and maintaining microservices.
+- Orchestration: Automatically coordinating and managing multiple services or containers so that they work together.
+
+What is Service Registry in Microservices Architecture?
+A Service Registry is a centralized database or directory that maintains information about available microservices and their network locations.
+
+In simple words:
+
+Imagine you have 10 microservices in your application. How does one microservice know the IP address and port number of another microservice?
+
+Instead of manually maintaining all service addresses, we use something called a Service Registry.

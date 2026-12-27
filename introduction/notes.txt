@@ -1,0 +1,16 @@
+monolitic application is the single application where it is build and deployed together
+
+Microservices is the architecture style to build small and works independently
+
+intercommucation happens towards the services through the http request and response
+
+
+When to use the microservices :-
+  larger application
+  multiple language
+  high avalibility
+
+
+when to not use :-
+   small applicaion increase the cost
+   small team

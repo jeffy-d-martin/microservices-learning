@@ -1,0 +1,24 @@
+package com.ecommerce.inventory_service.service;
+
+
+import com.ecommerce.inventory_service.entity.Inventory;
+import com.ecommerce.inventory_service.repository.InventoryRepository;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+
+@Service
+public class InventoryService {
+
+    private final InventoryRepository inventoryRepository;
+
+
+    public InventoryService(InventoryRepository inventoryRepository) {
+        this.inventoryRepository = inventoryRepository;
+    }
+
+    public String checkStock(Long id){
+        Optional<Inventory> product = inventoryRepository.findById(id);
+        if(product.isEmpty()) return "OUT OF STOCK";
+        else return "STOCK AVAIBLE";
+    }
+}

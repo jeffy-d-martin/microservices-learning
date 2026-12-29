@@ -18,7 +18,7 @@ public class OrderController {
     }
 
     @PostMapping("/{id}")
-    public String orderController(@PathVariable String id){
-        return orderService.orderService(id);
+    public String checkProduct(@PathVariable String id){
+        return orderService.checkProduct(id);
     }
 }

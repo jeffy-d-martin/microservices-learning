@@ -1,0 +1,5 @@
+why the RestTemplate is deprecated ?
+
+    this was the old way of writing the api
+
+fluent api - is the way of writing the code in the chain structure of the  methods like the restClient

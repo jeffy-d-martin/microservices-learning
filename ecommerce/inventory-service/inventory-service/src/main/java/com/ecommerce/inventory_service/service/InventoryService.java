@@ -1,6 +1,7 @@
 package com.ecommerce.inventory_service.service;
 
 
+import com.ecommerce.inventory_service.dto.AddInventory;
 import com.ecommerce.inventory_service.entity.Inventory;
 import com.ecommerce.inventory_service.repository.InventoryRepository;
 import java.util.Optional;
@@ -20,5 +21,10 @@ public class InventoryService {
         Optional<Inventory> product = inventoryRepository.findById(id);
         if(product.isEmpty()) return "OUT OF STOCK";
         else return "STOCK AVAIBLE";
+    }
+
+    public void addInventory(AddInventory addInventory){
+        Inventory inventory = new Inventory(addInventory.getName());
+        inventoryRepository.save(inventory);
     }
 }

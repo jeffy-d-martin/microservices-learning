@@ -24,7 +24,13 @@ public class InventoryService {
     }
 
     public void addInventory(AddInventory addInventory){
-        Inventory inventory = new Inventory(addInventory.getName());
+        Inventory inventory = new Inventory(addInventory.getName() , addInventory.getStock());
         inventoryRepository.save(inventory);
+    }
+
+    public Inventory updateInventory(String id){
+        Inventory inventory = inventoryRepository.getById(new Long(id));
+        inventory.setStock(inventory.getStock() - 1);
+        return inventoryRepository.save(inventory);
     }
 }

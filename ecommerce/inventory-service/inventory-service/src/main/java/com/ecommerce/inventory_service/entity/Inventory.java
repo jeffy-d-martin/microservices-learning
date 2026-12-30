@@ -14,11 +14,14 @@ public class Inventory {
 
     private String name;
 
+    private int stock;
+
     public Inventory() {
     }
 
-    public Inventory(String name) {
+    public Inventory(String name , int stock) {
         this.name = name;
+        this.stock = stock;
     }
 
     public Long getId() {
@@ -35,5 +38,13 @@ public class Inventory {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 }

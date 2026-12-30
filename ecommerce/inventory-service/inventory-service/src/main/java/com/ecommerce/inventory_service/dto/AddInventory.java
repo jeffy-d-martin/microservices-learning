@@ -3,10 +3,12 @@ package com.ecommerce.inventory_service.dto;
 public class AddInventory {
     private Long id;
     private String name;
+    private int stock;
 
-    public AddInventory(Long id, String name) {
+    public AddInventory(Long id, String name, int stock) {
         this.id = id;
         this.name = name;
+        this.stock = stock;
     }
 
     public AddInventory() {
@@ -26,5 +28,13 @@ public class AddInventory {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
     }
 }

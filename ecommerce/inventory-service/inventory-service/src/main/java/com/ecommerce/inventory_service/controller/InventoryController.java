@@ -1,6 +1,7 @@
 package com.ecommerce.inventory_service.controller;
 
 import com.ecommerce.inventory_service.dto.AddInventory;
+import com.ecommerce.inventory_service.entity.Inventory;
 import com.ecommerce.inventory_service.service.InventoryService;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,5 +23,11 @@ public class InventoryController {
     @PostMapping
     public void addInventory(@RequestBody AddInventory addInventory){
         inventoryService.addInventory(addInventory);
+    }
+
+
+    @PutMapping("/{id}")
+    public Inventory updateInventory(@PathVariable String id){
+        return inventoryService.updateInventory(id);
     }
 }

@@ -1,5 +1,6 @@
 package com.ecommerce.order_service.service;
 
+import com.ecommerce.order_service.client.InventoryClient;
 import com.ecommerce.order_service.dto.AddInventoryRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -8,16 +9,19 @@ import org.springframework.web.client.RestClient;
 public class OrderService {
     private static final String INVENTORY_BASE_URL = "http://localhost:8000/inventory";
     private final RestClient restClient;
+    private final InventoryClient inventoryClient;
 
-    public OrderService(RestClient restClient) {
+    public OrderService(RestClient restClient, InventoryClient inventoryClient) {
         this.restClient = restClient;
+        this.inventoryClient = inventoryClient;
     }
 
     public String checkProduct(String id) {
-        String status = restClient.get()
-                .uri(INVENTORY_BASE_URL + "/{id}", id)
-                .retrieve()
-                .body(String.class);
+//        String status = restClient.get()
+//                .uri(INVENTORY_BASE_URL + "/{id}", id)
+//                .retrieve()
+//                .body(String.class);
+        String status = inventoryClient.checkProduct(id);
 
         return "STOCK AVAILABLE".equals(status) ? "STOCK AVAILABLE" : "OUT OF STOCK";
     }

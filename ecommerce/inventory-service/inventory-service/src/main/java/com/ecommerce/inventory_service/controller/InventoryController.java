@@ -3,6 +3,7 @@ package com.ecommerce.inventory_service.controller;
 import com.ecommerce.inventory_service.dto.AddInventory;
 import com.ecommerce.inventory_service.entity.Inventory;
 import com.ecommerce.inventory_service.service.InventoryService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,18 +17,19 @@ public class InventoryController {
     }
 
     @GetMapping("/{id}")
-    public String checkProduct(@PathVariable String id){
-        return inventoryService.checkStock(new Long(id));
+    public String checkProduct(@PathVariable Long id){
+        return inventoryService.checkStock(id);
     }
 
     @PostMapping
-    public void addInventory(@RequestBody AddInventory addInventory){
-        inventoryService.addInventory(addInventory);
+    public ResponseEntity<Inventory> addInventory(@RequestBody AddInventory addInventory){
+        return ResponseEntity.ok(inventoryService.addInventory(addInventory));
     }
 
-
     @PutMapping("/{id}")
-    public Inventory updateInventory(@PathVariable String id){
-        return inventoryService.updateInventory(id);
+    public ResponseEntity<Inventory> updateInventory(@PathVariable Long id){
+        return inventoryService.updateInventory(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.badRequest().build());
     }
 }

@@ -1,11 +1,8 @@
 package com.ecommerce.order_service.controller;
 
-
+import com.ecommerce.order_service.dto.AddInventoryRequest;
 import com.ecommerce.order_service.service.OrderService;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/order")
@@ -17,8 +14,18 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public String checkProduct(@PathVariable String id){
         return orderService.checkProduct(id);
+    }
+
+    @PostMapping("/{id}")
+    public String orderProduct(@PathVariable String id){
+        return orderService.orderProduct(id);
+    }
+
+    @PostMapping("/stock")
+    public String addStock(@RequestBody AddInventoryRequest request){
+        return orderService.addStock(request);
     }
 }

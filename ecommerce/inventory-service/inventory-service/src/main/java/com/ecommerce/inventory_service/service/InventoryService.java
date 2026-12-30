@@ -19,18 +19,35 @@ public class InventoryService {
 
     public String checkStock(Long id){
         Optional<Inventory> product = inventoryRepository.findById(id);
-        if(product.isEmpty()) return "OUT OF STOCK";
-        else return "STOCK AVAIBLE";
+        if (product.isEmpty() || product.get().getStock() <= 0) {
+            return "OUT OF STOCK";
+        }
+        return "STOCK AVAILABLE";
     }
 
-    public void addInventory(AddInventory addInventory){
-        Inventory inventory = new Inventory(addInventory.getName() , addInventory.getStock());
-        inventoryRepository.save(inventory);
-    }
-
-    public Inventory updateInventory(String id){
-        Inventory inventory = inventoryRepository.getById(new Long(id));
-        inventory.setStock(inventory.getStock() - 1);
+    public Inventory addInventory(AddInventory addInventory){
+        if (addInventory.getId() != null) {
+            Optional<Inventory> existing = inventoryRepository.findById(addInventory.getId());
+            if (existing.isPresent()) {
+                Inventory inventory = existing.get();
+                inventory.setStock(inventory.getStock() + addInventory.getStock());
+                if (addInventory.getName() != null && !addInventory.getName().isBlank()) {
+                    inventory.setName(addInventory.getName());
+                }
+                return inventoryRepository.save(inventory);
+            }
+        }
+        Inventory inventory = new Inventory(addInventory.getName(), addInventory.getStock());
         return inventoryRepository.save(inventory);
+    }
+
+    public Optional<Inventory> updateInventory(Long id){
+        Optional<Inventory> existing = inventoryRepository.findById(id);
+        if (existing.isEmpty() || existing.get().getStock() <= 0) {
+            return Optional.empty();
+        }
+        Inventory inventory = existing.get();
+        inventory.setStock(inventory.getStock() - 1);
+        return Optional.of(inventoryRepository.save(inventory));
     }
 }

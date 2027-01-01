@@ -3,3 +3,6 @@ spring:
     name: order-service
 server:
   port: 8001
+logging:
+  level:
+    com.ecommerce.order_service.client.InventoryClient: DEBUG

@@ -23,6 +23,11 @@ public class InventoryController {
 
     @PostMapping
     public ResponseEntity<Inventory> addInventory(@RequestBody AddInventory addInventory){
+        try {
+            Thread.sleep(998);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return ResponseEntity.ok(inventoryService.addInventory(addInventory));
     }
 

@@ -46,6 +46,8 @@ public class OrderService {
 //                .retrieve()
 //                .toBodilessEntity();
 
+
+
         inventoryClient.addInventory(request);
         return "Stock added successfully";
     }

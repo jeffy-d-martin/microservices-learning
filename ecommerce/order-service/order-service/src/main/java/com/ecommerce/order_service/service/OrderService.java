@@ -29,21 +29,24 @@ public class OrderService {
     public String orderProduct(String id) {
         String status = checkProduct(id);
         if ("STOCK AVAILABLE".equals(status)) {
-            restClient.put()
-                    .uri(INVENTORY_BASE_URL + "/{id}", id)
-                    .retrieve()
-                    .toBodilessEntity();
+//            restClient.put()
+//                    .uri(INVENTORY_BASE_URL + "/{id}", id)
+//                    .retrieve()
+//                    .toBodilessEntity();
+            inventoryClient.orderProduct(new Long(id));
             return "Order placed successfully for product " + id;
         }
         return "OUT OF STOCK";
     }
 
     public String addStock(AddInventoryRequest request) {
-        restClient.post()
-                .uri(INVENTORY_BASE_URL)
-                .body(request)
-                .retrieve()
-                .toBodilessEntity();
+//        restClient.post()
+//                .uri(INVENTORY_BASE_URL)
+//                .body(request)
+//                .retrieve()
+//                .toBodilessEntity();
+
+        inventoryClient.addInventory(request);
         return "Stock added successfully";
     }
 }
